@@ -1,0 +1,20 @@
+services:
+  frps:
+    image: chenhw2/frp:latest
+    container_name: frps
+    #restart: unless-stopped
+    volumes:
+      - ./config/frps.ini:/frp/frps.ini:ro
+      - ./log:/var/log/frp
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    ports:
+      - "7000:7000"   # frp 客戶端連線端口
+      - "7500:7500"   # dashboard 介面端口（如啟用）
+      - "9200-9300:9200-9300"   # proxy ports
+    networks:
+      - frp-net
+
+networks:
+  frp-net:
+    driver: bridge
